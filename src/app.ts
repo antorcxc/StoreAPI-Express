@@ -5,6 +5,7 @@ import { rateLimit } from 'express-rate-limit';
 import logger from 'morgan';
 import path from 'path';
 import { errorHandler, notFoundHandler } from './middleware/error.middleware';
+import clientsRouter from './routes/clients';
 import indexRouter from './routes';
 import usersRouter from './routes/users';
 
@@ -33,6 +34,7 @@ app.use(express.static(path.join(projectRoot, 'public')));
 // Mount the home page and users resource routes.
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
+app.use('/clients', clientsRouter);
 
 // Return a consistent JSON response for unmatched routes.
 app.use(notFoundHandler);
