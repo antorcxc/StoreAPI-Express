@@ -1,10 +1,10 @@
 // Load the framework, middleware, route modules, and path helpers.
 import cookieParser from 'cookie-parser';
-import createError from 'http-errors';
-import express, { type ErrorRequestHandler, type RequestHandler } from 'express';
+import express from 'express';
 import { rateLimit } from 'express-rate-limit';
 import logger from 'morgan';
 import path from 'path';
+import { errorHandler, notFoundHandler } from './middleware/error.middleware';
 import indexRouter from './routes';
 import usersRouter from './routes/users';
 
@@ -34,19 +34,10 @@ app.use(express.static(path.join(projectRoot, 'public')));
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
 
-// Forward unmatched requests to the shared error renderer.
-const notFoundHandler: RequestHandler = (_request, _response, next) => {
-  next(createError(404));
-};
+// Return a consistent JSON response for unmatched routes.
 app.use(notFoundHandler);
 
-// Render errors with diagnostic details only in development.
-const errorHandler: ErrorRequestHandler = (error, request, response, _next) => {
-  response.locals.message = error.message;
-  response.locals.error = request.app.get('env') === 'development' ? error : {};
-  response.status(error.status || 500);
-  response.render('error');
-};
+// Serialize request errors without exposing internal details to clients.
 app.use(errorHandler);
 
 // Export the configured application for the HTTP server entrypoint.

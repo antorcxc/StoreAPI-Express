@@ -3,7 +3,7 @@
 
 generator client {
   provider = "prisma-client"
-  output   = "../db/storeDB.db"
+  output   = "file:../db/storeDB.db"
 }
 
 datasource db {
