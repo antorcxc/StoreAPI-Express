@@ -17,3 +17,10 @@ model Client {
   email String @unique
   phone String
 }
+
+/// A supplier and their primary contact details.
+model Supplier {
+  id           Int    @id @default(autoincrement())
+  name         String
+  contactEmail String @unique
+}
