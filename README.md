@@ -17,6 +17,7 @@ Important notes
 -Leave explicit comments explaining what each block of code does, since i'll use the API to check on express patterns and learn their use.
 
 DB Structure
+
 -client (id, name, email, phone)
 
 -supplier (id, name, contactEmail)
