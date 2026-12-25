@@ -11,6 +11,7 @@ import indexRouter from './routes';
 import clientsRouter from './routes/clients';
 import suppliersRouter from './routes/suppliers';
 import productsRouter from './routes/products';
+import ordersRouter from './routes/orders';
 import usersRouter from './routes/users';
 
 // Build the Express application and resolve assets relative to the project root.
@@ -41,6 +42,7 @@ app.use('/users', usersRouter);
 app.use('/clients', clientsRouter);
 app.use('/suppliers', suppliersRouter);
 app.use('/products', productsRouter);
+app.use('/orders', ordersRouter);
 app.get('/openapi.json', (_request, response): void => {
   response.json(openApiSpec);
 });
