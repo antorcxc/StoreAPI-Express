@@ -3,9 +3,17 @@
 
 generator client {
   provider = "prisma-client"
-  output   = "file:../db/storeDB.db"
+  output   = "../generated/prisma"
 }
 
 datasource db {
   provider = "sqlite"
+}
+
+/// A store client and their contact information.
+model Client {
+  id    Int    @id @default(autoincrement())
+  name  String
+  email String @unique
+  phone String
 }

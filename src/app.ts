@@ -4,7 +4,10 @@ import express from 'express';
 import { rateLimit } from 'express-rate-limit';
 import logger from 'morgan';
 import path from 'path';
+import swaggerUi from 'swagger-ui-express';
+import openApiSpec from './docs/openapi';
 import { errorHandler, notFoundHandler } from './middleware/error.middleware';
+import clientsRouter from './routes/clients';
 import indexRouter from './routes';
 import usersRouter from './routes/users';
 
@@ -30,9 +33,16 @@ app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(projectRoot, 'public')));
 
+// Serve the machine-readable OpenAPI contract and interactive API explorer.
+app.get('/api-docs/openapi.json', (_request, response) => {
+  response.json(openApiSpec);
+});
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(openApiSpec));
+
 // Mount the home page and users resource routes.
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
+app.use('/clients', clientsRouter);
 
 // Return a consistent JSON response for unmatched routes.
 app.use(notFoundHandler);
