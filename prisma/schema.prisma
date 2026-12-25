@@ -16,6 +16,7 @@ model Client {
   name  String
   email String @unique
   phone String
+  orders Order[]
 }
 
 /// A supplier and their primary contact details.
@@ -32,4 +33,32 @@ model Product {
   sku           String  @unique
   salePrice     Decimal
   stockQuantity Int
+  orderLines    ProductOrder[]
+}
+
+/// A client's order header and server-calculated total.
+model Order {
+  id             Int            @id @default(autoincrement())
+  clientId       Int
+  deliveryId     Int?
+  status         String         @default("PENDING")
+  deliveryStatus String         @default("PENDING")
+  shippingAddress String
+  totalAmount    Decimal
+  deliveredAt    DateTime?
+  createdAt      DateTime       @default(now())
+  client         Client         @relation(fields: [clientId], references: [id])
+  productOrders  ProductOrder[]
+}
+
+/// A product and its price snapshot within one order.
+model ProductOrder {
+  orderId   Int
+  productId Int
+  quantity  Int
+  unitPrice Decimal
+  order     Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product   Product @relation(fields: [productId], references: [id], onDelete: Restrict)
+
+  @@id([orderId, productId])
 }
