@@ -24,3 +24,12 @@ model Supplier {
   name         String
   contactEmail String @unique
 }
+
+/// A sellable product with an exact decimal price and available stock.
+model Product {
+  id            Int     @id @default(autoincrement())
+  name          String
+  sku           String  @unique
+  salePrice     Decimal
+  stockQuantity Int
+}
