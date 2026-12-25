@@ -34,3 +34,7 @@ DB Structure
 -supplier_product (supplierId, productId, costPrice)
 
 -product_transaction (transactionId, productId, quantity)
+
+<br>
+<h1>Aditional Info</h1>
+API can not generate JWT tokens yet and SQLite migration have not started
