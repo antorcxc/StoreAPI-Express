@@ -4,8 +4,12 @@ import express from 'express';
 import { rateLimit } from 'express-rate-limit';
 import logger from 'morgan';
 import path from 'path';
+import swaggerUi from 'swagger-ui-express';
 import { errorHandler, notFoundHandler } from './middleware/error.middleware';
+import openApiSpec from './docs/openapi';
 import indexRouter from './routes';
+import clientsRouter from './routes/clients';
+import suppliersRouter from './routes/suppliers';
 import usersRouter from './routes/users';
 
 // Build the Express application and resolve assets relative to the project root.
@@ -33,6 +37,12 @@ app.use(express.static(path.join(projectRoot, 'public')));
 // Mount the home page and users resource routes.
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
+app.use('/clients', clientsRouter);
+app.use('/suppliers', suppliersRouter);
+app.get('/openapi.json', (_request, response): void => {
+  response.json(openApiSpec);
+});
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(openApiSpec));
 
 // Return a consistent JSON response for unmatched routes.
 app.use(notFoundHandler);
